@@ -1,0 +1,222 @@
+@charset "UTF-8";
+/* =====================================================================
+   KODE PENGHAPUS (garis hitam kotak wireframe + sisa gaya kotak dari HTML)
+   Letakkan paling atas. Emoji/gambar TIDAK ikut terhapus.
+   ===================================================================== */
+ 
+/* 1) Hapus garis kotak */
+.header{border-bottom:0}
+.footer{border-top:0}
+.hero,.kartu-topik,.kartu,.bilah-progres,.ph,.nomor-soal-list li,
+.kartu-hitung,.kartu-soal,.daftar-soal,.papan-soal,.kontak>div,th,td{border:0}
+.menu-list a.aktif{border-bottom:0;padding-bottom:8px}
+ 
+/* 2) Hapus sisa ukuran/warna kotak yang tidak ditimpa di bawah */
+.ph{min-height:0}
+.kartu-topik .ph{min-height:0}
+.hero{margin-bottom:0}
+.hero-maskot{width:auto;flex-shrink:1}
+.hero h1{color:#fff}
+.hero p{font-size:18px}
+.daftar-topik{margin-bottom:0}
+.kuis-harian{font-size:18px}
+.menu-list{color:var(--teks)}
+.gambar-hitung figure{flex:none}
+.narasi{font-size:18px}
+.daftar-soal li button,.pilihan-jawaban button{font-weight:800}
+.nomor-soal-list li{font-size:18px}
+.umpan-balik{font-size:18px}
+table{font-size:18px}
+.kontak>div{font-size:18px}
+ 
+/* ===================================================================== */
+ 
+:root{--biru:#1ee578;--tua:#0da117;--kuning:#ffc83d;--hijau:#2ecc71;--bg:#eef6ff;--teks:#23324a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Trebuchet MS","Comic Sans MS",Arial,sans-serif;background:var(--bg);color:var(--teks);font-size:18px;padding:24px 16px}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+ 
+/* Nomor merah wireframe disembunyikan (hapus baris ini kalau mau ditampilkan) */
+.n{display:none}
+ 
+/* ===== Bingkai halaman ===== */
+.judul-wireframe{display:none}
+.halaman{max-width:1000px;margin:0 auto 48px;background:#f7fbff;border:3px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 12px 32px rgba(30,136,229,.18)}
+.halaman>main{padding:24px 28px 32px}
+ 
+/* ===== Header dan menu ===== */
+.header{background:#fff;box-shadow:0 3px 12px rgba(30,136,229,.15)}
+.menu{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 28px}
+.logo{font-size:28px;font-weight:800;color:var(--biru)}
+.menu-list{display:flex;gap:6px;flex-wrap:wrap}
+.menu-list a{display:block;padding:8px 16px;border-radius:30px;font-weight:700;font-size:16px;transition:.2s}
+.menu-list a:hover{background:#e3f0ff}
+.menu-list a.aktif{background:var(--hijau);color:#fff}
+ 
+/* ===== Tombol ===== */
+.tombol,button{display:inline-block;font-family:inherit;font-weight:800;font-size:17px;border:0;border-radius:40px;padding:13px 26px;cursor:pointer;background:var(--biru);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:.15s}
+.tombol:hover,button:hover{transform:translateY(-2px)}
+.tombol:active,button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+button.putih{background:#fff;color:var(--biru);border:3px solid var(--biru);padding:10px 22px}
+ 
+/* ===== Kotak abu-abu jadi gambar emoji ===== */
+.ph{display:flex;align-items:center;justify-content:center;font-size:0;border-radius:20px}
+.ph::before{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;color:#000}
+ 
+/* ===== Footer ===== */
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:var(--tua);color:#cfe3ff;padding:16px 28px;font-size:15px}
+.footer a{color:#fff;font-weight:700}
+ 
+/* ===== BERANDA ===== */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:linear-gradient(135deg,#1ee546,#42a5f5);color:#fff;border-radius:28px;padding:36px}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h1{font-size:36px;line-height:1.2;margin-bottom:10px}
+.hero p{margin-bottom:20px}
+.hero-tombol{display:flex;gap:12px;flex-wrap:wrap}
+.hero-tombol .tombol:first-of-type{background:var(--kuning);color:#5a4200}
+.hero-tombol .tombol:last-of-type{background:#fff;color:var(--biru)}
+.hero-maskot{position:relative;z-index:1}
+.hero-maskot .ph{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.22)}
+.hero-maskot .ph::before{content:"\1F604";font-size:90px;animation:goyang 2s infinite}
+@keyframes goyang{50%{transform:rotate(8deg) translateY(-8px)}}
+ 
+.pilihan-topik h2{font-size:24px;margin:28px 0 14px}
+.daftar-topik{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kartu-topik{background:#fff;border-radius:22px;padding:20px;text-align:center;border-bottom:6px solid var(--c);box-shadow:0 6px 16px rgba(0,0,0,.07);transition:.2s}
+.kartu-topik:hover{transform:translateY(-6px) rotate(-1deg)}
+.kartu-topik:nth-child(1){--c:#1e88e5}
+.kartu-topik:nth-child(2){--c:#2ecc71}
+.kartu-topik:nth-child(3){--c:#ff8a3d}
+.kartu-topik:nth-child(4){--c:#e056a0}
+.kartu-topik .ph{width:90px;height:90px;margin:0 auto 10px;border-radius:50%;background:var(--c)}
+.kartu-topik .ph::before{font-size:54px;font-weight:800;color:#fff}
+.kartu-topik:nth-child(-n+2) .ph::before{content:"+"}
+.kartu-topik:nth-child(n+3) .ph::before{content:"\2212"}
+.kartu-topik h3{font-size:18px}
+ 
+.kuis-harian{margin-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#fff4cf;border:3px dashed var(--kuning);border-radius:22px;padding:18px 24px;font-weight:800}
+.kuis-harian p::before{content:"\2B50\A0"}
+.kuis-harian .tombol{background:var(--hijau)}
+ 
+/* ===== BELAJAR HITUNG dan KUIS ===== */
+.baris-atas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:15px;color:#6b7c93}
+.label-progres,.penghitung-bintang{background:#fff;border:3px solid var(--kuning);color:#b07a00;padding:6px 18px;border-radius:30px;font-weight:800}
+#belajar h2,#kuis h2,#lencana h2,#guru h2{font-size:28px;color:var(--tua);margin:6px 0 14px}
+.nomor-soal{font-size:15px;color:#6b7c93;margin-bottom:4px}
+.bilah-progres{height:20px;background:#d9e8fb;border-radius:20px;overflow:hidden;margin-bottom:18px}
+.isi-progres{height:100%;background:linear-gradient(90deg,var(--hijau),#7be495);border-radius:20px}
+.belajar-isi,.kuis-isi{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:start}
+.kartu-hitung,.kartu-soal,.daftar-soal,.papan-soal{background:#fff;border-radius:24px;padding:24px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.daftar-soal h3,.papan-soal h3{text-align:center;font-size:20px;margin-bottom:12px}
+ 
+.gambar-hitung{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.gambar-hitung figure{margin:0}
+.gambar-hitung .ph{min-width:90px;max-width:170px;min-height:90px;padding:10px 14px;line-height:1.25;text-align:center}
+.gambar-hitung .ph::before{font-size:30px}
+.gambar-hitung figure:nth-of-type(1) .ph{background:#ffe7e7}
+.gambar-hitung figure:nth-of-type(1) .ph::before{content:"\1F34E\1F34E\1F34E"}
+.gambar-hitung figure:nth-of-type(2) .ph{background:#e3f9ea}
+.gambar-hitung figure:nth-of-type(2) .ph::before{content:"\1F34A\1F34A"}
+.gambar-hitung figure:nth-of-type(3) .ph{background:#e1efff}
+.gambar-hitung figure:nth-of-type(3) .ph::before{content:"\1F34E\1F34E\1F34E\1F34A\1F34A"}
+.operator{font-size:40px;font-weight:800;color:var(--biru)}
+.persamaan{text-align:center;font-size:56px;font-weight:800;color:var(--biru);margin:8px 0}
+.narasi{text-align:center;font-style:italic;color:#5b6b83;margin-bottom:18px}
+.kontrol{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.kontrol button:nth-of-type(2)::before{content:"\1F50A\A0"}
+ 
+.daftar-soal li{margin-bottom:8px}
+.daftar-soal li button{width:100%;text-align:left;background:#fff;color:var(--teks);border:2px solid #d3e3f8;border-radius:14px;padding:12px 16px;font-size:16px;box-shadow:none}
+.daftar-soal li.selesai button{color:#1b9e55;border-color:#9be3b9;background:#effbf4}
+.daftar-soal li.aktif button{background:#dcecff;border-color:var(--biru);color:var(--tua)}
+.daftar-soal .tombol{display:block;text-align:center;margin-top:10px;background:var(--hijau)}
+ 
+.pertanyaan{font-size:34px;font-weight:800;margin-bottom:12px}
+.gambar-soal{width:100%;min-height:90px;margin-bottom:16px;background:linear-gradient(135deg,#d8ebff,#eaf4ff)}
+.gambar-soal::before{content:"\1F34E\1F34E\1F34E\1F34E\A0\2795\A0\1F34C\1F34C\1F34C";font-size:34px}
+.pilihan-jawaban{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pilihan-jawaban button{background:#fff;color:var(--biru);border:3px solid var(--biru);border-radius:18px;padding:18px;font-size:24px}
+.pilihan-jawaban button:hover{background:#e3f0ff}
+.pilihan-jawaban button.dipilih{background:var(--biru);color:#fff}
+.nomor-soal-list{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.nomor-soal-list li{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#e1e8f2;color:#6b7c93;font-weight:800}
+.nomor-soal-list li.benar{background:var(--hijau);color:#fff}
+.nomor-soal-list li.aktif{background:var(--biru);color:#fff}
+.umpan-balik{background:#e6f9ee;border:2px solid var(--hijau);border-radius:14px;padding:10px;text-align:center;font-weight:800;color:#1b9e55;margin-bottom:14px}
+.umpan-balik p:first-child::before{content:"\1F389\A0"}
+.umpan-balik p+p{color:#b07a00;font-size:15px}
+.papan-soal button{width:100%;margin-bottom:12px}
+.papan-soal button.putih{margin-bottom:0}
+ 
+/* ===== LENCANA SAYA dan GURU & ORTU ===== */
+.sub{font-size:20px;margin:26px 0 12px;color:var(--teks)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.kartu{background:#fff;border-radius:22px;padding:18px;text-align:center;font-size:16px;color:#5b6b83;box-shadow:0 6px 16px rgba(0,0,0,.07);transition:.2s}
+.kartu:hover{transform:translateY(-5px)}
+.kartu .ph{width:80px;height:80px;margin:0 auto 10px;border-radius:50%;background:#e3f0ff}
+.kartu .ph::before{font-size:42px}
+.kartu b{display:block;font-size:40px;color:var(--biru);line-height:1.1}
+.kartu h3{font-size:20px;color:var(--tua);margin-bottom:6px}
+ 
+/* ikon ringkasan (3 kotak pertama) di Lencana */
+#lencana .grid3 .kartu:nth-child(1) .ph::before{content:"\2B50"}
+#lencana .grid3 .kartu:nth-child(2) .ph::before{content:"\1F3C5"}
+#lencana .grid3 .kartu:nth-child(3) .ph::before{content:"\270F\FE0F"}
+ 
+/* koleksi lencana */
+#lencana .grid5 .kartu{background:#fff4cf;border:3px solid var(--kuning);font-weight:800;color:var(--teks)}
+#lencana .grid5 .kartu .ph{background:#fff}
+#lencana .grid5 .kartu:nth-child(1) .ph::before{content:"\1F947"}
+#lencana .grid5 .kartu:nth-child(2) .ph::before{content:"\1F31F"}
+#lencana .grid5 .kartu:nth-child(3) .ph::before{content:"\1F680"}
+#lencana .grid5 .kartu:nth-child(4) .ph::before{content:"\1F3C6"}
+#lencana .grid5 .kartu:nth-child(5) .ph::before{content:"\1F393"}
+#lencana .grid5 .kartu:nth-child(n+4){background:#eef1f6;border-color:#cfd6e2;color:#9aa5b5}
+#lencana .grid5 .kartu:nth-child(n+4) .ph::before{filter:grayscale(1);opacity:.5}
+ 
+/* ikon panduan */
+#guru .grid3 .kartu:nth-child(1) .ph::before{content:"\1F4D6"}
+#guru .grid3 .kartu:nth-child(2) .ph::before{content:"\1F522"}
+#guru .grid3 .kartu:nth-child(3) .ph::before{content:"\1F4A1"}
+ 
+/* tabel riwayat */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.07)}
+th{background:var(--biru);color:#fff;padding:12px;text-align:left}
+td{padding:12px;border-bottom:1px solid #e3ebf6}
+ 
+/* kontak */
+.kontak{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kontak>div{background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.kontak p{margin-bottom:10px}
+input,textarea{width:100%;padding:12px;margin-bottom:12px;border:2px solid #d3e3f8;border-radius:14px;font:inherit}
+ 
+/* ===== Layar kecil (HP) ===== */
+@media(max-width:760px){
+  .belajar-isi,.kuis-isi,.kontak{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .persamaan{font-size:44px}
+  .pertanyaan{font-size:26px}
+}
+/* Status soal kuis interaktif */
+.nomor-soal-list li.salah{background:#ffe0e0;color:#b42318}
+.nomor-soal-list li[role="button"]{cursor:pointer}
+.nomor-soal-list li[role="button"]:focus{outline:3px solid var(--biru);outline-offset:2px}
+.umpan-balik small{display:block;margin-top:6px;font-weight:normal}
+
+
+/* Interaksi koleksi lencana */
+#lencana .grid5 .kartu{transition:transform .18s ease,box-shadow .18s ease;}
+#lencana .grid5 .kartu:hover,#lencana .grid5 .kartu:focus-visible{transform:translateY(-4px);box-shadow:0 8px 20px rgba(20,90,60,.15);outline:3px solid rgba(32,210,125,.25);}
+#lencana .grid5 .kartu.badge-unlocked{border-color:#25cf80;}
+.badge-dialog{position:fixed;inset:0;z-index:9999;background:rgba(20,35,50,.48);display:flex;align-items:center;justify-content:center;padding:20px;}
+.badge-dialog[hidden]{display:none!important;}
+.badge-dialog-box{position:relative;width:min(420px,100%);background:#fff;border-radius:22px;padding:30px 26px;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.22);color:#26364a;}
+.badge-dialog-close{position:absolute;right:14px;top:10px;border:0;background:#eef5f1;border-radius:50%;width:36px;height:36px;font-size:25px;cursor:pointer;color:#26364a;}
+.badge-dialog-icon{width:86px;height:86px;margin:5px auto 14px;border-radius:50%;background:#e9f5ff;display:grid;place-items:center;font-size:48px;}
+.badge-dialog-box h3{margin:8px 0;color:#159b55;font-size:24px;}
+.badge-dialog-desc,.badge-dialog-rule,.badge-dialog-status{line-height:1.5;margin:10px 0;}
+.badge-progress-track{height:13px;background:#e4ebf2;border-radius:20px;overflow:hidden;margin:18px 0 8px;}
+.badge-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#20c978,#75df91);border-radius:20px;transition:width .25s ease;}
+.badge-dialog-state{display:inline-block;margin-top:8px;padding:9px 15px;border-radius:20px;background:#eaf8ef;color:#16884c;}

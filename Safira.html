@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitungYuk! - Belajar Berhitung Interaktif</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#e9edf3;color:#222;font-size:14px;padding:20px}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+
+/* Bingkai jendela browser */
+.halaman{max-width:780px;margin:0 auto 40px;background:#f4f7fb;border:2px solid #4a6fa5;border-radius:12px;overflow:hidden}
+.halaman>main{padding:14px 18px 24px}
+.judul-wireframe{max-width:780px;margin:0 auto 8px;font-weight:bold;font-size:16px}
+
+/* Header + menu */
+.header{border-bottom:1px solid #c9d4e4;background:#f4f7fb}
+.menu{display:flex;justify-content:space-between;align-items:center;padding:10px 18px}
+.logo{font-weight:bold;color:#1e6fc0;font-size:16px}
+.menu-list{display:flex;gap:26px;font-size:12px;color:#777}
+.menu-list a.aktif{color:#1e6fc0;font-weight:bold;border-bottom:2px solid #1e6fc0;padding-bottom:3px}
+
+/* Nomor merah */
+.r{position:relative}
+.n{position:absolute;left:-10px;top:-10px;width:18px;height:18px;border-radius:50%;background:#c62828;color:#fff;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* Kotak placeholder abu-abu */
+.ph{background:#e1e5ec;border:2px dashed #9aa5b5;border-radius:6px;color:#667;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:90px}
+
+/* Tombol */
+.tombol,button{background:#1e6fc0;color:#fff;border:1px solid #1e6fc0;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:bold;cursor:pointer;display:inline-block}
+button.putih{background:#fff;color:#1e6fc0}
+
+/* Beranda */
+.hero{display:flex;gap:16px;justify-content:space-between;align-items:center;background:#dbe8fb;border:1px solid #b9cdee;border-radius:8px;padding:16px;margin-bottom:18px}
+.hero h1{font-size:22px;color:#1e6fc0;margin-bottom:6px}
+.hero p{font-size:12px;margin-bottom:10px}
+.hero-tombol{display:flex;gap:8px}
+.hero-maskot{width:170px;flex-shrink:0}
+.pilihan-topik h2{font-size:13px;margin-bottom:10px}
+.daftar-topik{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kartu-topik{background:#fff;border:1px solid #c9d4e4;border-radius:8px;padding:8px;text-align:center}
+.kartu-topik .ph{min-height:100px;margin-bottom:8px}
+.kartu-topik h3{font-size:12px}
+.kuis-harian{display:flex;justify-content:space-between;align-items:center;background:#fff3c4;border:1px solid #f0cf65;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:13px}
+
+/* Halaman belajar dan kuis */
+.baris-atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;color:#667}
+.label-progres,.penghitung-bintang{border:2px solid #1e6fc0;border-radius:6px;padding:4px 12px;font-weight:bold;color:#c98a00;background:#fff}
+.halaman h2{font-size:15px;margin-bottom:6px}
+.nomor-soal{font-size:11px;color:#667;margin-bottom:4px}
+.bilah-progres{height:14px;background:#d6e0ee;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.isi-progres{height:100%;background:#1e6fc0}
+.belajar-isi,.kuis-isi{display:grid;grid-template-columns:1fr 200px;gap:12px;align-items:start}
+.kartu-hitung,.kartu-soal,.daftar-soal,.papan-soal{background:#fff;border:1px solid #9fb3d1;border-radius:8px;padding:14px}
+.gambar-hitung{display:flex;align-items:center;justify-content:space-around;gap:6px;margin-bottom:12px}
+.gambar-hitung figure{flex:1}
+.gambar-hitung .ph{min-height:80px;font-weight:bold}
+.operator{font-size:22px;font-weight:bold}
+.persamaan{text-align:center;font-size:34px;font-weight:bold;color:#1e6fc0;margin:8px 0}
+.narasi{text-align:center;font-size:11px;font-style:italic;color:#777;margin-bottom:18px}
+.kontrol{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.daftar-soal h3,.papan-soal h3{text-align:center;font-size:13px;margin-bottom:10px}
+.daftar-soal li{margin-bottom:8px}
+.daftar-soal li button{width:100%;text-align:left;background:#fff;color:#555;border:1px solid #c9d4e4;font-weight:normal}
+.daftar-soal li.selesai button{color:#1b9e55}
+.daftar-soal li.aktif button{background:#dcecff;border-color:#1e6fc0;color:#1e6fc0;font-weight:bold}
+.daftar-soal .tombol{display:block;text-align:center;margin-top:14px}
+
+/* Kuis */
+.pertanyaan{font-size:15px;margin-bottom:10px}
+.gambar-soal{min-height:110px;margin-bottom:12px;background:#c4dcfb;border-color:#8fb3e6}
+.pilihan-jawaban{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pilihan-jawaban button{background:#fff;color:#1e6fc0;padding:12px;font-size:13px;font-weight:normal}
+.pilihan-jawaban button.dipilih{background:#1e6fc0;color:#fff;font-weight:bold}
+.nomor-soal-list{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.nomor-soal-list li{width:26px;height:26px;border-radius:5px;background:#e1e5ec;color:#667;font-weight:bold;font-size:12px;display:flex;align-items:center;justify-content:center}
+.nomor-soal-list li.benar{background:#22b45a;color:#fff}
+.nomor-soal-list li.aktif{background:#1e6fc0;color:#fff}
+.umpan-balik{background:#e4f8ec;border:1px solid #22b45a;border-radius:6px;padding:8px;text-align:center;font-size:12px;font-weight:bold;color:#168a47;margin-bottom:12px}
+.umpan-balik p+p{color:#c98a00;font-size:11px}
+.papan-soal button{width:100%;margin-bottom:8px}
+
+/* Lencana Saya dan Guru & Ortu */
+.sub{font-size:13px;margin:14px 0 8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kartu{background:#fff;border:1px solid #9fb3d1;border-radius:8px;padding:10px;text-align:center;font-size:12px}
+.kartu .ph{min-height:60px;margin-bottom:6px}
+.kartu b{display:block;font-size:18px;color:#1e6fc0}
+.kartu h3{font-size:13px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:12px}
+th,td{border:1px solid #c9d4e4;padding:6px 8px;text-align:left}
+th{background:#dbe8fb}
+.kontak{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kontak>div{background:#fff;border:1px solid #9fb3d1;border-radius:8px;padding:12px;font-size:12px}
+.kontak p{margin-bottom:6px}
+input,textarea{width:100%;border:1px solid #9fb3d1;border-radius:6px;padding:7px;margin-bottom:8px;font-size:12px;font-family:inherit}
+
+/* Footer */
+.footer{display:flex;justify-content:space-between;background:#e1e8f2;border-top:1px solid #c9d4e4;padding:10px 18px;font-size:11px;color:#667}
+.footer a{font-weight:bold}
+</style>
+<!-- CSS dipasang SETELAH </style> supaya warna & gambar menimpa kotak wireframe -->
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* MODE APLIKASI: satu halaman tampil penuh, navigasi mengganti halaman */
+html,body{min-height:100%;margin:0}
+body{padding:0;background:#e9edf3;overflow-x:hidden}
+.judul-wireframe{display:none}
+.halaman{display:none;width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;overflow:visible;background:#f4f7fb}
+.halaman.aktif-halaman{display:flex;flex-direction:column}
+.halaman>main{width:min(1100px,100%);margin:0 auto;flex:1;padding:28px 32px 36px}
+.header,.footer{width:100%;flex-shrink:0}
+.menu{max-width:1100px;margin:0 auto;padding:18px 32px}
+.menu-list{gap:26px}
+.menu-list a{cursor:pointer}
+.footer{padding:14px max(32px,calc((100% - 1100px)/2))}
+@media(max-width:760px){
+ .menu{align-items:flex-start;gap:14px;flex-direction:column;padding:14px 18px}
+ .menu-list{width:100%;gap:14px;flex-wrap:wrap}
+ .halaman>main{padding:20px 16px 28px}
+ .footer{padding:12px 16px}
+}
+</style>
+
+
+<style>
+/* Ilustrasi belajar mengikuti jumlah buah pada setiap soal */
+#belajar .gambar-hitung .fruit-panel{display:flex;align-items:center;justify-content:center;min-width:0;max-width:none;min-height:110px;height:auto;padding:10px 8px;border:0;border-radius:18px;font-size:initial;line-height:1.2;}
+#belajar .gambar-hitung .fruit-panel::before{content:none!important;}
+#belajar .gambar-hitung figure{min-width:0;flex:1;}
+#belajar .fruit-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;max-width:100%;}
+#belajar .fruit-group span{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif;font-size:clamp(17px,2.5vw,29px);line-height:1.2;}
+@media(max-width:600px){#belajar .gambar-hitung{gap:3px;}#belajar .gambar-hitung .fruit-panel{min-height:82px;padding:6px 3px;}#belajar .fruit-group span{font-size:18px;}#belajar .operator{font-size:17px;}}
+</style>
+</head>
+<body>
+
+<!-- ============ WIREFRAME A: BERANDA ============ -->
+<p class="judul-wireframe">a. Halaman Beranda</p>
+<div class="halaman" id="beranda">
+
+  <header class="header">
+    <nav class="menu r">
+      <span class="n">1</span>
+      <a href="#beranda" class="logo">HitungYuk!</a>
+      <ul class="menu-list">
+        <li><a href="#belajar">Topik Hitung</a></li>
+        <li><a href="#kuis">Kuis &amp; Game</a></li>
+        <li><a href="#lencana">Lencana Saya</a></li>
+        <li><a href="#guru">Guru &amp; Ortu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-teks r">
+        <span class="n">2</span>
+        <h1>Ayo Belajar Berhitung,<br>Bersama HitungYuk!</h1>
+        <p>Hitung apel, kumpulkan bintang, dan jadilah jagoan matematika!</p>
+        <div class="hero-tombol r">
+          <span class="n">3</span>
+          <a href="#belajar" class="tombol">Mulai Belajar Sekarang</a>
+          <a href="#kuis" class="tombol">Coba Kuis</a>
+        </div>
+      </div>
+      <div class="hero-maskot"><div class="ph">[Maskot / Ilustrasi]</div></div>
+    </section>
+
+    <section class="pilihan-topik r">
+      <span class="n">4</span>
+      <h2>Pilih Topik Hitung:</h2>
+      <div class="daftar-topik">
+        <a href="#belajar" class="kartu-topik"><div class="ph">+ (1-10)</div><h3>Penjumlahan 1-10</h3></a>
+        <a href="#belajar" class="kartu-topik"><div class="ph">+ (11-20)</div><h3>Penjumlahan 11-20</h3></a>
+        <a href="#belajar" class="kartu-topik"><div class="ph">- (1-10)</div><h3>Pengurangan 1-10</h3></a>
+        <a href="#belajar" class="kartu-topik"><div class="ph">- (11-20)</div><h3>Pengurangan 11-20</h3></a>
+      </div>
+    </section>
+
+    <section class="kuis-harian r">
+      <span class="n">5</span>
+      <p>Kuis Hari Ini: Tebak Hasil Penjumlahan</p>
+      <a href="#kuis" class="tombol">Main</a>
+    </section>
+  </main>
+
+  <footer class="footer r">
+    <span class="n">6</span>
+    <p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p>
+    <p>&copy; 2026 HitungYuk</p>
+  </footer>
+</div>
+
+
+<!-- ============ WIREFRAME B: BELAJAR HITUNG ============ -->
+<p class="judul-wireframe">b. Halaman Belajar Hitung (Topik Hitung)</p>
+<div class="halaman" id="belajar">
+
+  <header class="header">
+    <nav class="menu">
+      <a href="#beranda" class="logo">HitungYuk!</a>
+      <ul class="menu-list">
+        <li><a href="#belajar" class="aktif">Topik Hitung</a></li>
+        <li><a href="#kuis">Kuis &amp; Game</a></li>
+        <li><a href="#lencana">Lencana Saya</a></li>
+        <li><a href="#guru">Guru &amp; Ortu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="baris-atas">
+      <nav class="breadcrumb r"><span class="n">1</span>Topik &gt; Penjumlahan &gt; Kartu 2 dari 5</nav>
+      <div class="label-progres">Progres: 40%</div>
+    </div>
+
+    <h2>Belajar Hitung: Penjumlahan 1-10</h2>
+    <div class="bilah-progres r"><span class="n">2</span><div class="isi-progres" style="width:40%"></div></div>
+
+    <div class="belajar-isi">
+      <article class="kartu-hitung">
+        <div class="gambar-hitung r">
+          <span class="n">3</span>
+          <figure><div class="ph">3 benda</div></figure>
+          <span class="operator">+</span>
+          <figure><div class="ph">2 benda</div></figure>
+          <span class="operator">=</span>
+          <figure><div class="ph">5 benda</div></figure>
+        </div>
+        <p class="persamaan r"><span class="n">4</span>3 + 2 = 5</p>
+        <p class="narasi">"Tiga ditambah dua sama dengan lima"</p>
+        <div class="kontrol r">
+          <span class="n">6</span>
+          <button type="button" class="putih">&lt; Sebelumnya</button>
+          <button type="button">Dengarkan Suara Hitung</button>
+          <button type="button">Selanjutnya &gt;</button>
+        </div>
+      </article>
+
+      <aside class="daftar-soal r">
+        <span class="n">5</span>
+        <h3>Daftar Soal</h3>
+        <ul>
+          <li class="selesai"><button type="button">[v] Soal 1</button></li>
+          <li class="aktif"><button type="button">[&gt;] Soal 2</button></li>
+          <li><button type="button">[ ] Soal 3</button></li>
+          <li><button type="button">[ ] Soal 4</button></li>
+          <li><button type="button">[ ] Soal 5</button></li>
+        </ul>
+        <a href="#kuis" class="tombol">Latihan Topik Ini</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p>
+    <p>&copy; 2026 HitungYuk</p>
+  </footer>
+</div>
+
+
+<!-- ============ WIREFRAME C: KUIS TEBAK HASIL ============ -->
+<p class="judul-wireframe">c. Halaman Kuis Tebak Hasil (Kuis &amp; Game)</p>
+<div class="halaman" id="kuis">
+
+  <header class="header">
+    <nav class="menu">
+      <a href="#beranda" class="logo">HitungYuk!</a>
+      <ul class="menu-list">
+        <li><a href="#belajar">Topik Hitung</a></li>
+        <li><a href="#kuis" class="aktif">Kuis &amp; Game</a></li>
+        <li><a href="#lencana">Lencana Saya</a></li>
+        <li><a href="#guru">Guru &amp; Ortu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="baris-atas">
+      <nav class="breadcrumb">Kuis &gt; Tebak Hasil</nav>
+      <div class="penghitung-bintang r"><span class="n">1</span>&#9733; Bintang: 80</div>
+    </div>
+
+    <h2>Kuis: Tebak Hasil Penjumlahan</h2>
+    <p class="nomor-soal">Soal 3 dari 5</p>
+    <div class="bilah-progres r"><span class="n">2</span><div class="isi-progres" style="width:60%"></div></div>
+
+    <div class="kuis-isi">
+      <article class="kartu-soal">
+        <h3 class="pertanyaan">Berapakah 4 + 3 = ... ?</h3>
+        <div class="ph gambar-soal r"><span class="n">3</span>Gambar soal</div>
+        <div class="pilihan-jawaban r">
+          <span class="n">4</span>
+          <button type="button">A. 5</button>
+          <button type="button">B. 6</button>
+          <button type="button" class="dipilih">C. 7</button>
+          <button type="button">D. 8</button>
+        </div>
+      </article>
+
+      <aside class="papan-soal">
+        <h3>Papan Soal</h3>
+        <ol class="nomor-soal-list r">
+          <span class="n">5</span>
+          <li class="benar">1</li>
+          <li class="benar">2</li>
+          <li class="aktif">3</li>
+          <li>4</li>
+          <li>5</li>
+        </ol>
+        <div class="umpan-balik"><p>Jawaban Benar!</p><p>+20 Bintang</p></div>
+        <button type="button" class="r"><span class="n">6</span>Periksa Jawaban</button>
+        <button type="button" class="putih">Soal Berikutnya &gt;</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p>
+    <p>&copy; 2026 HitungYuk</p>
+  </footer>
+</div>
+
+
+<!-- ============ HALAMAN D: LENCANA SAYA ============ -->
+<p class="judul-wireframe">d. Halaman Lencana Saya</p>
+<div class="halaman" id="lencana">
+
+  <header class="header">
+    <nav class="menu">
+      <a href="#beranda" class="logo">HitungYuk!</a>
+      <ul class="menu-list">
+        <li><a href="#belajar">Topik Hitung</a></li>
+        <li><a href="#kuis">Kuis &amp; Game</a></li>
+        <li><a href="#lencana" class="aktif">Lencana Saya</a></li>
+        <li><a href="#guru">Guru &amp; Ortu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Lencana Saya</h2>
+    <div class="grid3">
+      <div class="kartu"><div class="ph">Ikon bintang</div><b>80</b>Total Bintang</div>
+      <div class="kartu"><div class="ph">Ikon lencana</div><b>3</b>Lencana Terkumpul</div>
+      <div class="kartu"><div class="ph">Ikon latihan</div><b>12</b>Latihan Selesai</div>
+    </div>
+
+    <h3 class="sub">Koleksi Lencana</h3>
+    <div class="grid5">
+      <div class="kartu"><div class="ph">Lencana 1</div>Pemula Hebat</div>
+      <div class="kartu"><div class="ph">Lencana 2</div>Bintang Kecil</div>
+      <div class="kartu"><div class="ph">Lencana 3</div>Rajin Berlatih</div>
+      <div class="kartu"><div class="ph">Terkunci</div>Juara Kuis</div>
+      <div class="kartu"><div class="ph">Terkunci</div>Jagoan Matematika</div>
+    </div>
+
+    <h3 class="sub">Riwayat Latihan</h3>
+    <table>
+      <thead><tr><th>Latihan</th><th>Topik</th><th>Skor</th></tr></thead>
+      <tbody>
+        <tr><td>Latihan 3</td><td>Tebak Hasil Penjumlahan</td><td>80</td></tr>
+        <tr><td>Latihan 2</td><td>Tebak Hasil Penjumlahan</td><td>60</td></tr>
+        <tr><td>Latihan 1</td><td>Tebak Hasil Penjumlahan</td><td>100</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer class="footer">
+    <p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p>
+    <p>&copy; 2026 HitungYuk</p>
+  </footer>
+</div>
+
+
+<!-- ============ HALAMAN E: GURU & ORTU ============ -->
+<p class="judul-wireframe">e. Halaman Guru &amp; Ortu (Panduan Belajar dan Kontak)</p>
+<div class="halaman" id="guru">
+
+  <header class="header">
+    <nav class="menu">
+      <a href="#beranda" class="logo">HitungYuk!</a>
+      <ul class="menu-list">
+        <li><a href="#belajar">Topik Hitung</a></li>
+        <li><a href="#kuis">Kuis &amp; Game</a></li>
+        <li><a href="#lencana">Lencana Saya</a></li>
+        <li><a href="#guru" class="aktif">Guru &amp; Ortu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Panduan Belajar</h2>
+    <div class="grid3">
+      <div class="kartu"><div class="ph">Ikon</div><h3>Cara Pakai</h3>Pilih topik di menu Topik Hitung, lalu geser kartu satu per satu bersama anak.</div>
+      <div class="kartu"><div class="ph">Ikon</div><h3>Urutan Topik</h3>Mulai dari Penjumlahan 1-10, lanjut Pengurangan 1-10, lalu topik 11-20.</div>
+      <div class="kartu"><div class="ph">Ikon</div><h3>Tips Menemani</h3>Ajak anak menghitung benda sambil bersuara, dan beri pujian.</div>
+    </div>
+
+    <h3 class="sub">Kontak Pengajar</h3>
+    <div class="kontak">
+      <div>
+        <p><b>Nama Pengajar:</b> Safira Sahrani</p>
+        <p><b>Email:</b> email@contoh.com</p>
+        <p><b>No. HP:</b> 08xx-xxxx-xxxx</p>
+      </div>
+      <div>
+        <input type="text" placeholder="Nama Anda">
+        <textarea rows="4" placeholder="Tulis pesan singkat..."></textarea>
+        <button type="button">Kirim Pesan</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>HitungYuk | <a href="#guru">Guru &amp; Ortu</a> | <a href="#guru">Kontak</a></p>
+    <p>&copy; 2026 HitungYuk</p>
+  </footer>
+</div>
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
